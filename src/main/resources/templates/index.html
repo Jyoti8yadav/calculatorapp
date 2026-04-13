@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator MVC</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #dbe9f6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-radius: 16px;
+            padding: 24px 28px;
+            width: min(420px, 90vw);
+        }
+        h1 {
+            margin: 0 0 16px;
+            font-size: 24px;
+            color: #1e3656;
+            letter-spacing: 0.5px;
+        }
+        form {
+            display: grid;
+            gap: 12px;
+        }
+        label {
+            font-weight: 600;
+            color: #304863;
+            font-size: 14px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #c7d8e8;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: 2px solid #5b8def33;
+            border-color: #5b8def;
+        }
+        button {
+            background: linear-gradient(90deg, #4f8df5, #6cc9ff);
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.12s ease;
+        }
+        button:hover { box-shadow: 0 10px 20px rgba(79,141,245,0.25); }
+        button:active { transform: translateY(1px); }
+        .result, .error {
+            margin-top: 8px;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .result { background: #e7f6ee; color: #176b3f; border: 1px solid #c2e7d3; }
+        .error { background: #ffecec; color: #c62828; border: 1px solid #ffc3c3; }
+        .inputs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Calculator MVC</h1>
+    <form action="/calculate" method="post">
+        <div class="inputs">
+            <div>
+                <label for="a">First Number</label>
+                <input type="number" step="any" id="a" name="a" value="${a != null ? a : ''}" required>
+            </div>
+            <div>
+                <label for="b">Second Number</label>
+                <input type="number" step="any" id="b" name="b" value="${b != null ? b : ''}" required>
+            </div>
+        </div>
+        <div>
+            <label for="operation">Operation</label>
+            <select id="operation" name="operation">
+                <option value="add" th:selected="${operation} == 'add'">Add (+)</option>
+                <option value="subtract" th:selected="${operation} == 'subtract'">Subtract (-)</option>
+                <option value="multiply" th:selected="${operation} == 'multiply'">Multiply (×)</option>
+                <option value="divide" th:selected="${operation} == 'divide'">Divide (÷)</option>
+            </select>
+        </div>
+        <button type="submit">Calculate</button>
+    </form>
+    <div th:if="${result != null}" class="result">Result: <span th:text="${result}"></span></div>
+    <div th:if="${error != null}" class="error" th:text="${error}"></div>
+</div>
+</body>
+</html>
