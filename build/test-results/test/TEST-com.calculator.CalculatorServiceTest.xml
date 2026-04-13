@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.calculator.CalculatorServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-13T07:56:45" hostname="W-74G7K34" time="0.028">
+  <properties/>
+  <testcase name="testDivideByZero()" classname="com.calculator.CalculatorServiceTest" time="0.016"/>
+  <testcase name="testAdd()" classname="com.calculator.CalculatorServiceTest" time="0.003"/>
+  <testcase name="testSubtract()" classname="com.calculator.CalculatorServiceTest" time="0.002"/>
+  <testcase name="testDivide()" classname="com.calculator.CalculatorServiceTest" time="0.001"/>
+  <testcase name="testMultiply()" classname="com.calculator.CalculatorServiceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
